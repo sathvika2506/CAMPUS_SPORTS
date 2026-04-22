@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 font-sans antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(28, 149, 255, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(142, 242, 206, 0.12), transparent 22%),
+    linear-gradient(180deg, #071120 0%, #0f172a 45%, #e9f2ff 45%, #f8fbff 100%);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-[28px] border border-white/10 bg-white/10 backdrop-blur-xl;
+  }
+
+  .surface-card {
+    @apply rounded-[28px] border border-slate-200/70 bg-white shadow-soft;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-brand-100 to-accent-mint bg-clip-text text-transparent;
+  }
+
+  .page-shell {
+    @apply mx-auto min-h-screen max-w-7xl px-4 pb-10 pt-4 sm:px-6 lg:px-8;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold;
+  }
+}
